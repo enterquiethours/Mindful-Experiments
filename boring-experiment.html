@@ -8,13 +8,12 @@
   @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap');
   :root {
     --cream: #F5F0E8; --ink: #1A1714; --muted: #7A7369; --border: #DDD8CE;
-    --green: #1D7A5F; --green-bg: #EAF4F0; --amber: #C17A2A; --amber-bg: #FDF3E3;
-    --red: #B84040; --red-bg: #FAEDED; --card: #FDFAF5; --chisom: #5C4A8A;
+    --green: #1D7A5F; --red: #B84040; --card: #FDFAF5; --chisom: #5C4A8A; --purple: #534AB7; --amber: #C17A2A;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.6; min-height: 100vh; }
 
-  .header { padding: 4rem 2rem 2.5rem; max-width: 820px; margin: 0 auto; border-bottom: 1px solid var(--border); }
+  .header { padding: 4rem 2rem 0; max-width: 860px; margin: 0 auto; }
   .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
   h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; font-weight: 400; margin-bottom: 1rem; }
   h1 em { font-style: italic; color: var(--muted); }
@@ -22,7 +21,16 @@
   .meta-row { display: flex; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap; }
   .meta-pill { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; }
 
-  .content { max-width: 820px; margin: 0 auto; padding: 0 2rem 4rem; }
+  /* NAV */
+  .nav-wrap { max-width: 860px; margin: 0 auto; padding: 0 2rem; border-bottom: 1px solid var(--border); }
+  .nav-tabs { display: flex; gap: 0; margin-top: 2rem; overflow-x: auto; }
+  .nav-tab { font-size: 12px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.07em; padding: 12px 18px; cursor: pointer; color: var(--muted); border: none; background: transparent; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.15s; }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+  .content { max-width: 860px; margin: 0 auto; padding: 0 2rem 4rem; }
+  .nav-panel { display: none; }
+  .nav-panel.active { display: block; }
   .section { padding: 2.5rem 0 0; }
   .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
 
@@ -34,10 +42,7 @@
   .hero-stat-change { font-family: 'DM Serif Display', serif; font-size: 2.2rem; line-height: 1; margin-bottom: 5px; }
   .hero-stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-family: 'DM Mono', monospace; }
   .hero-stat-detail { font-size: 11px; color: var(--muted); margin-top: 3px; }
-
-  .good { color: var(--green); }
-  .bad { color: var(--red); }
-  .neutral { color: var(--muted); }
+  .good { color: var(--green); } .bad { color: var(--red); } .neutral { color: var(--muted); }
 
   /* CHART */
   .chart-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
@@ -45,7 +50,6 @@
   .chart-title { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .chart-legend { display: flex; gap: 12px; font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
   .leg-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 4px; }
-
   .bar-row { display: grid; grid-template-columns: 120px 1fr 60px; align-items: center; gap: 0.75rem; margin-bottom: 8px; cursor: pointer; border-radius: 4px; padding: 2px 4px; transition: background 0.1s; }
   .bar-row:hover { background: rgba(0,0,0,0.03); }
   .bar-row.selected { background: rgba(0,0,0,0.05); }
@@ -66,48 +70,113 @@
   .detail-score span { display: block; font-family: 'DM Mono', monospace; font-size: 15px; color: var(--ink); font-weight: 500; }
   .detail-desc { font-size: 14px; color: var(--ink); line-height: 1.7; border-top: 1px solid var(--border); padding-top: 1rem; }
 
-  /* TABS */
-  .tabs { display: flex; gap: 4px; margin-bottom: 1.25rem; background: var(--border); border-radius: 8px; padding: 3px; width: fit-content; }
-  .tab { font-size: 11px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 14px; border-radius: 5px; cursor: pointer; color: var(--muted); transition: all 0.15s; border: none; background: transparent; }
-  .tab.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-
   /* SUBJECTS */
   .subjects { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 2rem; }
   .subject-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; cursor: pointer; transition: all 0.15s; }
   .subject-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
   .subject-card.active { border-color: var(--ink); }
-  .subject-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; margin-bottom: 8px; font-family: 'DM Mono', monospace; }
-  .av-a { background: #E1F0EA; color: #1D7A5F; }
-  .av-t { background: #EAE8FA; color: #4A3FA0; }
-  .av-r { background: #FAEDE8; color: #9A4020; }
-  .av-f { background: #E8F0FA; color: #2A5A9A; }
-  .av-c { background: #F0E8FA; color: #5C4A8A; }
-  .subject-name { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+  .subject-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 500; margin-bottom: 8px; font-family: 'DM Mono', monospace; }
+  .av-a { background: #E1F0EA; color: #1D7A5F; } .av-t { background: #EAE8FA; color: #4A3FA0; }
+  .av-r { background: #FAEDE8; color: #9A4020; } .av-f { background: #E8F0FA; color: #2A5A9A; } .av-c { background: #F0E8FA; color: #5C4A8A; }
+  .subject-name { font-size: 11px; font-weight: 500; margin-bottom: 2px; font-family: 'DM Mono', monospace; }
   .subject-role { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
   .subject-stats { display: flex; flex-direction: column; gap: 4px; }
   .subject-stat { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
   .subject-stat strong { font-weight: 500; font-family: 'DM Mono', monospace; font-size: 10px; }
 
-  /* INSIGHTS */
-  .insights { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
-  .insight { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.4rem; display: flex; gap: 1rem; align-items: flex-start; }
-  .insight-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
-  .insight-body { font-size: 14px; line-height: 1.65; color: var(--ink); }
-  .insight-body strong { font-weight: 500; }
+  /* SETUP TAB */
+  .setup-hero { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
+  .setup-hero-label { font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.75rem; }
+  .setup-hero-text { font-family: 'DM Serif Display', serif; font-size: 1.4rem; line-height: 1.5; color: var(--ink); font-weight: 400; }
+  .setup-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 2rem; }
+  .setup-stat { background: var(--card); padding: 1.25rem; }
+  .setup-stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; line-height: 1; margin-bottom: 4px; color: var(--ink); }
+  .setup-stat-label { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+  .setup-stat-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .two-col-setup { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 2rem; }
+  .setup-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; }
+  .setup-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; font-weight: 400; margin-bottom: 0.75rem; }
+  .setup-card p, .setup-card li { font-size: 13.5px; color: var(--ink); line-height: 1.75; }
+  .setup-card ul { padding-left: 1.1rem; }
+  .setup-card li { margin-bottom: 4px; }
+  .tracking-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 2rem; }
+  .tracking-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; }
+  .tracking-cat { font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+  .tracking-item { font-size: 13px; color: var(--ink); padding: 4px 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
+  .tracking-item:last-child { border-bottom: none; }
+  .tracking-item span { color: var(--muted); font-size: 12px; display: block; }
+  .dropout-card { background: #FDF8F0; border: 1px solid #E8D8BC; border-radius: 12px; padding: 1.4rem; margin-bottom: 2rem; }
+  .dropout-label { font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 0.75rem; }
+  .dropout-quote { font-family: 'DM Serif Display', serif; font-size: 1rem; font-style: italic; color: var(--ink); line-height: 1.65; margin-bottom: 0.75rem; }
+  .dropout-note { font-size: 13px; color: var(--muted); line-height: 1.7; }
 
-  /* CHISOM DISCLAIMER */
+  /* ACTIVITIES TAB */
+  .activity-highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 2rem; }
+  .activity-card-big { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .activity-card-big.full { grid-column: 1 / -1; }
+  .activity-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .activity-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .activity-blurb { font-size: 13.5px; color: var(--ink); line-height: 1.75; margin-bottom: 0.75rem; }
+  .activity-books { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+  .book-tag { font-family: 'DM Mono', monospace; font-size: 11px; background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 3px 10px; color: var(--muted); font-style: italic; }
+  .activities-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+  .activity-tag { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; color: var(--ink); }
+  .confound-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+  .confound-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.4rem; display: flex; gap: 1rem; align-items: flex-start; }
+  .confound-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+  .confound-body { font-size: 14px; line-height: 1.65; color: var(--ink); }
+  .confound-body strong { font-weight: 500; }
+
+  /* LIMITATIONS & DISCUSSION */
+  .card-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+  .exp-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .exp-header { padding: 1.1rem 1.4rem 0.9rem; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .exp-header:hover { background: rgba(0,0,0,0.02); }
+  .exp-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+  .exp-title { font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+  .exp-toggle { font-size: 20px; color: var(--muted); flex-shrink: 0; line-height: 1; }
+  .exp-body { padding: 0 1.4rem 1.4rem; display: none; }
+  .exp-body.open { display: block; }
+  .exp-body p { font-size: 13.5px; line-height: 1.85; color: var(--ink); margin-bottom: 0.9rem; }
+  .exp-body p:last-child { margin-bottom: 0; }
+  .source-tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px; background: rgba(83,74,183,0.08); color: var(--purple); border-radius: 4px; padding: 2px 7px; margin-left: 5px; vertical-align: middle; }
+  .pullquote { border-left: 2px solid var(--border); padding: 0.75rem 1.1rem; margin: 0.9rem 0; font-family: 'DM Serif Display', serif; font-size: 0.98rem; font-style: italic; color: var(--muted); line-height: 1.65; }
+  .personal-note { background: rgba(29,122,95,0.06); border: 1px solid rgba(29,122,95,0.2); border-radius: 8px; padding: 0.9rem 1rem; margin-top: 0.9rem; font-size: 13.5px; color: var(--ink); line-height: 1.75; }
+  .personal-note-label { font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); margin-bottom: 5px; }
+  .research-block { background: rgba(83,74,183,0.05); border: 1px solid rgba(83,74,183,0.18); border-radius: 8px; padding: 0.9rem 1rem; margin: 0.9rem 0; }
+  .research-label { font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin-bottom: 8px; }
+  .research-body { font-size: 13px; line-height: 1.75; color: var(--ink); }
+  .research-cite { font-size: 11px; color: var(--muted); margin-top: 8px; font-family: 'DM Mono', monospace; }
+  .analogy-box { background: rgba(193,122,42,0.06); border: 1px solid rgba(193,122,42,0.25); border-radius: 8px; padding: 0.9rem 1.1rem; margin: 0.9rem 0; font-size: 13.5px; line-height: 1.75; }
+  .analogy-label { font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 5px; }
+  .two-col-disc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0.9rem 0; }
+  .mini-card { border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+  .mini-label { font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+  .mini-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .mini-body { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  .cat-header { display: flex; align-items: center; gap: 10px; margin: 2rem 0 1rem; }
+  .cat-badge { font-family: 'DM Mono', monospace; font-size: 11px; padding: 4px 12px; border-radius: 20px; }
+  .cat-sleep { background: rgba(24,95,165,0.1); color: #185FA5; }
+  .cat-focus { background: rgba(193,122,42,0.12); color: var(--amber); }
+  .cat-mood { background: rgba(29,122,95,0.1); color: var(--green); }
+  .cat-title { font-size: 15px; font-weight: 500; }
+  .highlight-stat { display: inline-block; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; background: rgba(29,122,95,0.1); color: var(--green); border-radius: 4px; padding: 2px 8px; margin: 0 2px; }
+  .trend-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 0.9rem 0; }
+  .trend-table th { font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  .trend-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); color: var(--ink); }
+  .trend-table tr:last-child td { border-bottom: none; }
+  .up { color: var(--green); } .down { color: var(--red); } .flat { color: var(--muted); }
   .chisom-disclaimer { background: #F5F0FA; border: 1px solid #D4C8F0; border-radius: 10px; padding: 1rem 1.25rem; margin-top: 12px; font-size: 12.5px; color: var(--chisom); line-height: 1.6; }
   .chisom-disclaimer strong { font-weight: 500; }
 
   .footer { text-align: center; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); padding: 2rem; letter-spacing: 0.06em; }
 
   @media (max-width: 640px) {
-    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats, .setup-stats { grid-template-columns: repeat(2, 1fr); }
     .subjects { grid-template-columns: repeat(2, 1fr); }
     .bar-row { grid-template-columns: 90px 1fr 52px; }
-    .bar-name { font-size: 11px; }
+    .two-col-setup, .two-col-disc, .activity-highlights, .tracking-grid { grid-template-columns: 1fr; }
+    .activity-highlights .full { grid-column: 1; }
   }
 </style>
 </head>
@@ -118,142 +187,354 @@
   <h1>The <em>Boring</em><br>Experiment</h1>
   <p class="subtitle">What happens when you spend the last hour of the night completely off your devices — for 14 days straight?</p>
   <div class="meta-row">
-    <span class="meta-pill">5 subjects</span>
+    <span class="meta-pill">5 completions / 10 sign-ups</span>
     <span class="meta-pill">14-day experiment</span>
-    <span class="meta-pill">Compliance-filtered</span>
+    <span class="meta-pill">Ages 23–33</span>
     <span class="meta-pill">Scores rated 1–6</span>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('setup', this)">The Setup</button>
+    <button class="nav-tab" onclick="switchTab('results', this)">Results</button>
+    <button class="nav-tab" onclick="switchTab('activities', this)">Activities</button>
+    <button class="nav-tab" onclick="switchTab('limitations', this)">Limitations</button>
+    <button class="nav-tab" onclick="switchTab('discussion', this)">Discussion</button>
   </div>
 </div>
 
 <div class="content">
 
-  <div class="section">
-    <div class="section-label">Headline results — group average</div>
-    <div class="hero-stats" id="heroStats">
-      <div class="hero-stat" data-idx="4" onclick="selectHero(4)">
-        <div class="hero-stat-change good">−34%</div>
-        <div class="hero-stat-label">Irritability</div>
-        <div class="hero-stat-detail">2.75 → 1.83 / 6</div>
+  <!-- SETUP TAB -->
+  <div class="nav-panel active" id="tab-setup">
+    <div class="section">
+      <div class="section-label">The hypothesis</div>
+      <div class="setup-hero">
+        <div class="setup-hero-label">The hypothesis</div>
+        <div class="setup-hero-text">"Does reducing digital media consumption 60 minutes before bed for 14 days improve mood, focus, and sleep quality?"</div>
       </div>
-      <div class="hero-stat" data-idx="3" onclick="selectHero(3)">
-        <div class="hero-stat-change good">−11%</div>
-        <div class="hero-stat-label">Anxiety</div>
-        <div class="hero-stat-detail">2.75 → 2.46 / 6</div>
+
+      <p style="font-size:14px;line-height:1.85;color:var(--ink);margin-bottom:1rem;">The idea started with a 2014 Harvard and University of Virginia study. Researchers put people alone in a room with nothing to do — no phone, no book, nothing. Fifteen minutes later, 67% of men and 25% of women chose to press a button that shocked themselves rather than sit quietly with their thoughts. One man pressed it 190 times.</p>
+      <p style="font-size:14px;line-height:1.85;color:var(--ink);margin-bottom:1rem;">That study made me curious about my own limits — and those of my friends. I'd already been running Ooey Gooey Stretch Nights — a Thursday ritual where we'd stretch together, phones away, winding down the week. I wanted to know if making that device-free time a daily habit would actually move the needle on wellbeing. So I designed an experiment and invited people to be bored for the sake of science.</p>
+      <p style="font-size:14px;line-height:1.85;font-style:italic;color:var(--muted);margin-bottom:2rem;">"Ready to be bored for the sake of science?" — Akwele</p>
+
+      <div class="setup-stats">
+        <div class="setup-stat">
+          <div class="setup-stat-num">10</div>
+          <div class="setup-stat-label">Signed up</div>
+          <div class="setup-stat-sub">Friends & community</div>
+        </div>
+        <div class="setup-stat">
+          <div class="setup-stat-num">5</div>
+          <div class="setup-stat-label">Completed</div>
+          <div class="setup-stat-sub">14 days of tracking</div>
+        </div>
+        <div class="setup-stat">
+          <div class="setup-stat-num">23–30</div>
+          <div class="setup-stat-label">Age range</div>
+          <div class="setup-stat-sub">All participants</div>
+        </div>
+        <div class="setup-stat">
+          <div class="setup-stat-num">4F · 1M</div>
+          <div class="setup-stat-label">Gender</div>
+          <div class="setup-stat-sub">Among completions</div>
+        </div>
       </div>
-      <div class="hero-stat" data-idx="1" onclick="selectHero(1)">
-        <div class="hero-stat-change good">+2%</div>
-        <div class="hero-stat-label">Sharp focus</div>
-        <div class="hero-stat-detail">3.25 → 3.32 / 6</div>
+
+      <div class="section-label">The rule</div>
+      <div class="two-col-setup">
+        <div class="setup-card">
+          <h3>The golden rule</h3>
+          <p style="font-weight:500;margin-bottom:0.5rem;">NO screens for the final 60 minutes of the night.</p>
+          <ul>
+            <li>No phone, laptop, tablet, or TV — no exceptions for "just one text"</li>
+            <li>Every night for 14 days — or as close as possible</li>
+            <li>DO: literally anything analog — stretch, read a physical book, draw, clean, journal, pray</li>
+            <li>Fill out the daily tracker each morning; non-compliance logged, not penalised</li>
+          </ul>
+        </div>
+        <div class="setup-card">
+          <h3>The hypothesis chain</h3>
+          <p>Less blue light → melatonin rises naturally → easier sleep onset → deeper sleep → better focus and mood the next day. If the body isn't overstimulated going into sleep, it should recover better. If it recovers better, everything downstream improves.</p>
+        </div>
       </div>
-      <div class="hero-stat" data-idx="7" onclick="selectHero(7)">
-        <div class="hero-stat-change good">+4%</div>
-        <div class="hero-stat-label">Sleep duration</div>
-        <div class="hero-stat-detail">7.58h → 7.86h</div>
+
+      <div class="section-label">What we tracked — daily survey</div>
+      <div class="tracking-grid">
+        <div class="tracking-card">
+          <div class="tracking-cat">Sleep</div>
+          <div class="tracking-item">Bed time & wake time <span>Logged each day to calculate sleep duration</span></div>
+          <div class="tracking-item">Times woken in the night <span>Number of interruptions to sleep</span></div>
+          <div class="tracking-item">Morning refreshed score <span>1 = still groggy, 6 = totally refreshed and ready to go</span></div>
+        </div>
+        <div class="tracking-card">
+          <div class="tracking-cat">Cognitive</div>
+          <div class="tracking-item">Sharp focus <span>1 = bad brain fog, 6 = sharp and focused</span></div>
+          <div class="tracking-item">Memory <span>1 = hazy spots in your day, 6 = easily recall names and conversations</span></div>
+        </div>
+        <div class="tracking-card">
+          <div class="tracking-cat">Mood</div>
+          <div class="tracking-item">Happiness <span>1 = feeling depressed, 6 = highly satisfied with your life</span></div>
+          <div class="tracking-item">Anxiety <span>1 = calm, 6 = nervous and completely on edge (lower is better)</span></div>
+          <div class="tracking-item">Irritability <span>1 = unbothered, 6 = easily set off by small things (lower is better)</span></div>
+        </div>
+        <div class="tracking-card">
+          <div class="tracking-cat">Compliance</div>
+          <div class="tracking-item">Did you comply? Yes / No <span>Experiment days only; non-compliance excluded from averages</span></div>
+          <div class="tracking-item">What did you do with your hour? <span>Free text — the most interesting data of all</span></div>
+          <div class="tracking-item">Notes <span>Any context that might explain the numbers</span></div>
+        </div>
+      </div>
+
+      <div class="section-label">The dropouts</div>
+      <div class="dropout-card">
+        <div class="dropout-label">5 of 10 participants didn't complete the experiment</div>
+        <div class="dropout-quote">"I use my phone way more than I thought. It's more functional than I realised. I text about 11–15 people a day — my mom, my friends. I can't just cut that off at night."</div>
+        <div class="dropout-note">This was the most honest thing anyone said during the whole experiment — and maybe the most important. The phone isn't just entertainment for a lot of people. It's infrastructure. Removing it at night isn't freeing for everyone; for some, it's isolating. The dropout rate is a finding in itself: behaviour change is hard, and harder still when it cuts into something functional rather than just habitual.</div>
       </div>
     </div>
   </div>
 
-  <div class="section">
-    <div class="section-label">All metrics — click any bar to explore</div>
-    <div class="chart-wrap">
-      <div class="chart-top">
-        <div class="chart-title">% change from baseline (4 subjects with full data)</div>
-        <div class="chart-legend">
-          <span><span class="leg-dot" style="background:var(--green)"></span>Improved</span>
-          <span><span class="leg-dot" style="background:var(--red)"></span>Worsened</span>
-          <span><span class="leg-dot" style="background:var(--muted)"></span>Stable</span>
+  <!-- RESULTS TAB -->
+  <div class="nav-panel" id="tab-results">
+    <div class="section">
+      <div class="section-label">Headline results — group average</div>
+      <div class="hero-stats" id="heroStats">
+        <div class="hero-stat" data-idx="4" onclick="selectHero(4)">
+          <div class="hero-stat-change good">−34%</div>
+          <div class="hero-stat-label">Irritability</div>
+          <div class="hero-stat-detail">2.75 → 1.83 / 6</div>
+        </div>
+        <div class="hero-stat" data-idx="3" onclick="selectHero(3)">
+          <div class="hero-stat-change good">−11%</div>
+          <div class="hero-stat-label">Anxiety</div>
+          <div class="hero-stat-detail">2.75 → 2.46 / 6</div>
+        </div>
+        <div class="hero-stat" data-idx="1" onclick="selectHero(1)">
+          <div class="hero-stat-change good">+2%</div>
+          <div class="hero-stat-label">Sharp focus</div>
+          <div class="hero-stat-detail">3.25 → 3.32 / 6</div>
+        </div>
+        <div class="hero-stat" data-idx="7" onclick="selectHero(7)">
+          <div class="hero-stat-change good">+4%</div>
+          <div class="hero-stat-label">Sleep duration</div>
+          <div class="hero-stat-detail">7.58h → 7.86h</div>
         </div>
       </div>
-      <div id="chartRows"></div>
     </div>
-    <div class="detail-panel" id="detailPanel">
-      <div style="color:var(--muted);font-size:13px;font-style:italic;">← Click any metric or subject card to explore</div>
+    <div class="section">
+      <div class="section-label">All metrics — click any bar to explore</div>
+      <div class="chart-wrap">
+        <div class="chart-top">
+          <div class="chart-title">% change from baseline (4 subjects with full data)</div>
+          <div class="chart-legend">
+            <span><span class="leg-dot" style="background:var(--green)"></span>Improved</span>
+            <span><span class="leg-dot" style="background:var(--red)"></span>Worsened</span>
+            <span><span class="leg-dot" style="background:var(--muted)"></span>Stable</span>
+          </div>
+        </div>
+        <div id="chartRows"></div>
+      </div>
+      <div class="detail-panel" id="detailPanel">
+        <div style="color:var(--muted);font-size:13px;font-style:italic;">← Click any metric or subject card to explore</div>
+      </div>
     </div>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Individual spotlights — click to explore</div>
-    <div class="subjects">
-      <div class="subject-card" onclick="selectSubject(0)">
-        <div class="subject-avatar av-a">AM</div>
-        <div class="subject-name">AMR</div>
-        <div class="subject-role">Cognitive winner</div>
-        <div class="subject-stats">
-          <div class="subject-stat"><span>Memory</span><strong class="good">+50%</strong></div>
-          <div class="subject-stat"><span>Focus</span><strong class="good">+19%</strong></div>
-          <div class="subject-stat"><span>Refreshed</span><strong class="good">+33%</strong></div>
-          <div class="subject-stat"><span>Anxiety</span><strong class="good">−11%</strong></div>
-        </div>
-      </div>
-      <div class="subject-card" onclick="selectSubject(1)">
-        <div class="subject-avatar av-t">TM</div>
-        <div class="subject-name">TMR</div>
-        <div class="subject-role">Emotional winner</div>
-        <div class="subject-stats">
-          <div class="subject-stat"><span>Happiness</span><strong class="good">+19%</strong></div>
-          <div class="subject-stat"><span>Irritability</span><strong class="good">−46%</strong></div>
-          <div class="subject-stat"><span>Anxiety</span><strong class="good">−27%</strong></div>
-          <div class="subject-stat"><span>Refreshed</span><strong class="bad">−28%</strong></div>
-        </div>
-      </div>
-      <div class="subject-card" onclick="selectSubject(2)">
-        <div class="subject-avatar av-r">RH</div>
-        <div class="subject-name">RHR</div>
-        <div class="subject-role">Disrupted period</div>
-        <div class="subject-stats">
-          <div class="subject-stat"><span>Happiness</span><strong class="bad">−21%</strong></div>
-          <div class="subject-stat"><span>Refreshed</span><strong class="bad">−33%</strong></div>
-          <div class="subject-stat"><span>Memory</span><strong class="bad">−31%</strong></div>
-          <div class="subject-stat"><span>Wakings</span><strong class="bad">+42%</strong></div>
-        </div>
-      </div>
-      <div class="subject-card" onclick="selectSubject(3)">
-        <div class="subject-avatar av-f">FJ</div>
-        <div class="subject-name">FJR</div>
-        <div class="subject-role">Sleep winner</div>
-        <div class="subject-stats">
-          <div class="subject-stat"><span>Irritability</span><strong class="good">−65%</strong></div>
-          <div class="subject-stat"><span>Sleep</span><strong class="good">+19%</strong></div>
-          <div class="subject-stat"><span>Wakings</span><strong class="good">−58%</strong></div>
-          <div class="subject-stat"><span>Anxiety</span><strong class="good">−15%</strong></div>
-        </div>
-      </div>
-      <div class="subject-card" onclick="selectSubject(4)">
-        <div class="subject-avatar av-c">C</div>
-        <div class="subject-name">Chisom</div>
-        <div class="subject-role">Sleep only*</div>
-        <div class="subject-stats">
-          <div class="subject-stat"><span>Sleep</span><strong class="good">+5%</strong></div>
-          <div class="subject-stat"><span>Wakings</span><strong class="good">−60%</strong></div>
-          <div class="subject-stat"><span>Refreshed</span><strong class="good">YES ✓</strong></div>
-          <div class="subject-stat"><span>Irritability</span><strong class="good">NO ✓</strong></div>
-        </div>
+    <div class="section">
+      <div class="section-label">Individual spotlights — click to explore</div>
+      <div class="subjects">
+        <div class="subject-card" onclick="selectSubject(0)"><div class="subject-avatar av-a">Avvqh</div><div class="subject-name">Avvqh</div><div class="subject-role">Cognitive winner</div><div class="subject-stats"><div class="subject-stat"><span>Memory</span><strong class="good">+50%</strong></div><div class="subject-stat"><span>Focus</span><strong class="good">+19%</strong></div><div class="subject-stat"><span>Refreshed</span><strong class="good">+33%</strong></div><div class="subject-stat"><span>Anxiety</span><strong class="good">−11%</strong></div></div></div>
+        <div class="subject-card" onclick="selectSubject(1)"><div class="subject-avatar av-t">T5ppD</div><div class="subject-name">T5ppD</div><div class="subject-role">Emotional winner</div><div class="subject-stats"><div class="subject-stat"><span>Happiness</span><strong class="good">+19%</strong></div><div class="subject-stat"><span>Irritability</span><strong class="good">−46%</strong></div><div class="subject-stat"><span>Anxiety</span><strong class="good">−27%</strong></div><div class="subject-stat"><span>Refreshed</span><strong class="bad">−28%</strong></div></div></div>
+        <div class="subject-card" onclick="selectSubject(2)"><div class="subject-avatar av-r">RTgVX</div><div class="subject-name">RTgVX</div><div class="subject-role">Disrupted period</div><div class="subject-stats"><div class="subject-stat"><span>Happiness</span><strong class="bad">−21%</strong></div><div class="subject-stat"><span>Refreshed</span><strong class="bad">−33%</strong></div><div class="subject-stat"><span>Memory</span><strong class="bad">−31%</strong></div><div class="subject-stat"><span>Wakings</span><strong class="bad">+42%</strong></div></div></div>
+        <div class="subject-card" onclick="selectSubject(3)"><div class="subject-avatar av-f">FYU7n</div><div class="subject-name">FYU7n</div><div class="subject-role">Sleep winner</div><div class="subject-stats"><div class="subject-stat"><span>Irritability</span><strong class="good">−65%</strong></div><div class="subject-stat"><span>Sleep</span><strong class="good">+19%</strong></div><div class="subject-stat"><span>Wakings</span><strong class="good">−58%</strong></div><div class="subject-stat"><span>Anxiety</span><strong class="good">−15%</strong></div></div></div>
+        <div class="subject-card" onclick="selectSubject(4)"><div class="subject-avatar av-c">CnB3p</div><div class="subject-name">CnB3p</div><div class="subject-role">Sleep only*</div><div class="subject-stats"><div class="subject-stat"><span>Sleep</span><strong class="good">+5%</strong></div><div class="subject-stat"><span>Wakings</span><strong class="good">−60%</strong></div><div class="subject-stat"><span>Refreshed</span><strong class="good">YES ✓</strong></div><div class="subject-stat"><span>Irritability</span><strong class="good">NO ✓</strong></div></div></div>
       </div>
     </div>
   </div>
 
-  <div class="section">
-    <div class="section-label">What people did with their hour</div>
-    <div class="insights">
-      <div class="insight">
-        <div class="insight-icon">📖</div>
-        <div class="insight-body"><strong>Reading</strong> — the most popular wind-down, but a double-edged sword. A good book can replace doomscrolling with binge-reading. One participant: <em>"Overall a net positive, with the occasional blip."</em> Chisom powered through <em>Things Fall Apart</em> on most nights.</div>
+  <!-- ACTIVITIES TAB -->
+  <div class="nav-panel" id="tab-activities">
+    <div class="section">
+      <div class="section-label">Highlight activities</div>
+      <div class="activity-highlights">
+
+        <div class="activity-card-big">
+          <div class="activity-icon">📖</div>
+          <div class="activity-title">Reading</div>
+          <div class="activity-blurb">The most popular activity — and one of the most interesting findings. Several participants got back into reading because of the experiment, picking up books that had been sitting on their shelves for months. It turned out to be a double-edged sword though: boring books helped people doze off faster, but a really good one created a new problem — the urge to stay up for one more chapter, trading doomscrolling for binge-reading.</div>
+          <div class="activity-books">
+            <span class="book-tag">Things Fall Apart</span>
+            <span class="book-tag">Strangers</span>
+            <span class="book-tag">Yesteryear</span>
+            <span class="book-tag">The Perfect Storm</span>
+          </div>
+        </div>
+
+        <div class="activity-card-big">
+          <div class="activity-icon">😶</div>
+          <div class="activity-title">Staring at the ceiling</div>
+          <div class="activity-blurb">Surprising how many people mentioned this — especially in the first few nights. When you take away the phone and don't yet know what to do, the first thing most people do is look up. The ceiling doesn't give you anything back: no feedback, no novelty, no reward — so your mind starts doing what it was designed to do before infinite scroll existed: wander, drift, revisit, notice.</div>
+        </div>
+
+        <div class="activity-card-big">
+          <div class="activity-icon">🎨</div>
+          <div class="activity-title">Arts & crafts</div>
+          <div class="activity-blurb">Crocheting, doodling, and coloring all showed up in the logs — and one participant took journaling a step further, writing about a memory and then doodling it on top of the page, a kind of analog scrapbooking that sits in direct contrast to passively scrolling through your camera roll. Arts and crafts have a natural stopping point that reading doesn't — your hands get tired, the project pauses, and you're already halfway to sleep.</div>
+        </div>
+
+        <div class="activity-card-big">
+          <div class="activity-icon">🧘</div>
+          <div class="activity-title">Stretching</div>
+          <div class="activity-blurb">This one is personal — the Boring Experiment grew directly out of Ooey Gooey Stretch Nights, a Thursday ritual where we'd stretch together to unwind, phones away, just bodies and breathing and presence. Stretching, foam rolling, and movement-based wind-downs showed up independently across multiple participants, not because it was assigned, but because it felt right. The body knows how to unwind when you let it.</div>
+        </div>
+
       </div>
-      <div class="insight">
-        <div class="insight-icon">✏️</div>
-        <div class="insight-body"><strong>Doodling & journaling</strong> — surprisingly popular. FJR made what she called "so much progress on my journal — highlight of my night." Felt nostalgic, low-stakes, and genuinely relaxing.</div>
+
+      <div class="section-label">Everything else people did</div>
+      <div class="activities-grid">
+        <span class="activity-tag">✏️ Journaling</span>
+        <span class="activity-tag">🛁 Shower / skincare</span>
+        <span class="activity-tag">📔 Junk journaling</span>
+        <span class="activity-tag">👗 Prepping outfits</span>
+        <span class="activity-tag">💬 Chit chat</span>
+        <span class="activity-tag">🙏 Reading the Bible / praying</span>
+        <span class="activity-tag">🧹 Cleaning</span>
+        <span class="activity-tag">🏺 Pottery</span>
+        <span class="activity-tag">💃 Dancing in my room</span>
+        <span class="activity-tag">🐱 Petting my cat</span>
+        <span class="activity-tag">😐 Staring at the wall</span>
+        <span class="activity-tag">🪵 Foam rolling</span>
       </div>
-      <div class="insight">
-        <div class="insight-icon">🏀</div>
-        <div class="insight-body"><strong>Watching live sports</strong> — Chisom listed NBA as his activity on multiple nights, which raises the question of whether that counts as screen-free. It was logged as compliant but worth noting as a grey area.</div>
+
+      <div class="section-label">Confounding factors</div>
+      <div class="confound-cards">
+        <div class="confound-card"><div class="confound-icon">🍷</div><div class="confound-body"><strong>Alcohol</strong> — nights with drinking disrupted sleep quality independent of device use. RTgVX noted "booze, buddy, holiday" on a night with 5 wakings.</div></div>
+        <div class="confound-card"><div class="confound-icon">✈️</div><div class="confound-body"><strong>Travel</strong> — RTgVX flew to and from SF mid-experiment. The night flying back (4am bedtime, 3h15m sleep) significantly dragged down their averages.</div></div>
+        <div class="confound-card"><div class="confound-icon">💼</div><div class="confound-body"><strong>Work stress</strong> — RTgVX logged "presentation today/tomorrow" on their two worst nights. FYU7n noted anxiety on the last day of a dance season she cared deeply about.</div></div>
+        <div class="confound-card"><div class="confound-icon">☕</div><div class="confound-body"><strong>Caffeine — not tracked</strong> — a genuine gap in the data. Caffeine has a 5–6 hour half-life, meaning an afternoon coffee at 3pm still has meaningful concentration at 9pm. This was never asked about and could have meaningfully affected sleep data.</div></div>
       </div>
     </div>
+  </div>
 
-    <div class="section-label" style="margin-top:2rem;">Confounding factors</div>
-    <div class="insights">
-      <div class="insight"><div class="insight-icon">🍷</div><div class="insight-body"><strong>Alcohol</strong> — nights with drinking disrupted sleep quality independent of device use. RHR noted "booze, buddy, holiday" on a night with 5 wakings.</div></div>
-      <div class="insight"><div class="insight-icon">✈️</div><div class="insight-body"><strong>Travel</strong> — RHR flew to and from SF mid-experiment. The night flying back (4am bedtime, 3h15m sleep) dragged down their averages significantly.</div></div>
-      <div class="insight"><div class="insight-icon">💼</div><div class="insight-body"><strong>Work stress</strong> — RHR logged "presentation today/tomorrow" on their worst two nights. FJR woke up anxious on the last day of a job she was leaving.</div></div>
+  <!-- LIMITATIONS TAB -->
+  <div class="nav-panel" id="tab-limitations">
+    <div class="section">
+      <div class="section-label">Limitations & potential biases</div>
+      <div class="card-stack">
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-title">We sampled from friends — so the results might just apply to people like us</div></div><div class="exp-toggle">+</div></div><div class="exp-body"><p>Everyone in this experiment was recruited through personal networks. Friends and family tend to share similar backgrounds, lifestyles, and values — so what worked (or didn't) for this group might not hold for people with different routines, jobs, or sleep habits. Researchers call this <em>convenience sampling</em> combined with <em>homophily bias</em> (the tendency to associate with people like yourself). This is a story about five specific people, not a universal finding.</p></div></div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-title">Nobody was paid — so only the most motivated people finished</div></div><div class="exp-toggle">+</div></div><div class="exp-body"><p>Half the original participants dropped out. The people who completed all 14 days were, by definition, more committed than those who didn't — which probably means the results look more positive than they would in a broader, less self-selected group. This is known as <em>incentive bias</em> or <em>self-selection bias</em>. If this had been a paid clinical trial with real accountability, the numbers might look different.</p></div></div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-title">A "4" means something different to everyone</div></div><div class="exp-toggle">+</div></div><div class="exp-body"><p>When comparing scores across five people, there's no guarantee they're using the scale the same way. One person's "I'm pretty anxious — I'll give it a 4" might be another person's "this is a 2." Researchers call this <em>subjective scale calibration</em> — everyone's internal measuring stick is different. The averages are useful for spotting trends within one person over time, but comparing them between people is a rougher exercise than it looks.</p></div></div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-title">You score your whole day based on how you feel right now</div></div><div class="exp-toggle">+</div></div><div class="exp-body"><p>People filled out the survey at night, which means scores were heavily influenced by whatever happened last — a stressful call at 9pm, a great dinner, a good cry. Psychologists call this the <em>Recency Effect</em> and the <em>Peak-End Rule</em>: we don't average our whole day, we remember the most recent moment and the most intense one. A terrible afternoon followed by a lovely evening might get logged as a 5, even if most of the day was rough.</p></div></div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-title">We're bad at knowing how sharp or forgetful we actually are</div></div><div class="exp-toggle">+</div></div><div class="exp-body"><p>If you forgot your keys, you might rate your memory a 2 for the whole day — even though you remembered everything else perfectly. Researchers call this <em>overestimation/underestimation of cognitive states</em> — people are notoriously unreliable at self-assessing their own mental capacity, especially in the moment. This was particularly likely for the baseline scores, which were filled in before participants had any reference point to compare against.</p></div></div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-title">Knowing you're being tracked changes how you behave</div></div><div class="exp-toggle">+</div></div><div class="exp-body"><p>When people know they're in a study, they unconsciously start behaving better — going to bed earlier, drinking less, trying harder to focus — simply because they know their logs are being reviewed. This is called the <em>Hawthorne Effect</em> (also known as the <em>Observer Effect</em>). Some of the improvements may be due to the experiment itself, and some may just be people being on their best behavior.</p></div></div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-title">Life kept happening — and we couldn't control for it</div></div><div class="exp-toggle">+</div></div><div class="exp-body"><p>One person flew across the country mid-experiment. Another had a major work presentation. Someone had a night of heavy drinking. A rainy, cold day tanks mood regardless of what you did with your phone. These are what researchers call <em>confounding variables</em> — outside factors that affect your results but that you can't control for. There's no way to fully separate them out in data this small, and the notes column, while helpful, can only explain so much.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCUSSION TAB -->
+  <div class="nav-panel" id="tab-discussion">
+    <div class="section">
+
+      <!-- SLEEP -->
+      <div class="cat-header"><span class="cat-badge cat-sleep">Sleep quality</span><span class="cat-title">The expected win — and why it was messier than expected</span></div>
+      <div class="card-stack">
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-num">01 / Hypothesis</div><div class="exp-title">Why sleep was supposed to be the clearest result</div></div><div class="exp-toggle">+</div></div>
+          <div class="exp-body">
+            <p>Sleep was the area where the experiment had the most direct scientific backing. Screens emit short-wavelength blue light in the 460–480nm range, which activates photoreceptors and signals the brain's master circadian clock to suppress melatonin — the hormone that makes us sleepy. Remove screens an hour before bed, melatonin rises naturally, sleep onset accelerates, and sleep architecture improves.</p>
+            <div class="research-block"><div class="research-label">The blue light evidence</div><div class="research-body">A 2023 study in Brain Communications found that putting a phone away at least one hour before bed mitigated the negative melatonin suppression effects of blue light. A 2021 study in Sleep Medicine found adults who read on a smartphone showed significant melatonin attenuation that persisted all the way to bedtime. Harvard Health research showed blue light suppresses melatonin for roughly twice as long as comparable green light. A University of Houston study found blue-light blocking before bed boosted melatonin by 58% and added 24 minutes of sleep per night.</div><div class="research-cite">Brain Communications (2023) · Sleep Medicine (2021) · Harvard Health · Ostrin et al., University of Houston</div></div>
+            <div class="research-block"><div class="research-label">The sleep → focus & mood cascade</div><div class="research-body">Penn State research found that night waking impacts cognitive performance the following day regardless of total sleep duration — quality matters as much as quantity. Sleep Foundation research confirms that improving sleep quality offers a practical path to enhanced cognitive performance. A Nature study found that among good sleepers, deeper and more efficient sleep correlated with better next-day attention and concentration tasks.</div><div class="research-cite">Penn State / Buxton et al. · Sleep Foundation · Scientific Reports (2020)</div></div>
+            <p>The chain of reasoning: less blue light → more melatonin → earlier sleep onset → deeper sleep → better focus and mood. Tidy in theory. Messier in practice.</p>
+          </div>
+        </div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-num">02 / What actually happened</div><div class="exp-title">Sleep duration was flat — but the texture changed, and it improved over time</div></div><div class="exp-toggle">+</div></div>
+          <div class="exp-body">
+            <p>Group sleep duration moved modestly: 7.58h to 7.86h (+4%). Night wakings were essentially flat (1.00 → 1.05). On the surface, not the clear win the hypothesis predicted. But the per-subject and over-time picture is more interesting.</p>
+            <p>FYU7n's sleep jumped nearly 19% on compliant nights. On Day 3 she noted she "accidentally dozed off" during her boring hour — exactly what the melatonin research predicts. Without blue light stimulation, the body's natural sleep drive took over before she even reached bed. She fell asleep earlier and in under 30 minutes. Several participants reported the same drift on reading nights.</p>
+            <table class="trend-table"><tr><th>Subject</th><th>First half sleep</th><th>Second half sleep</th><th>Trend</th></tr><tr><td>Avvqh</td><td>7.43h</td><td>6.98h</td><td class="flat">→ flat</td></tr><tr><td>T5ppD</td><td>8.04h</td><td>8.78h</td><td class="up">↑ improved</td></tr><tr><td>RTgVX</td><td>8.29h</td><td>8.99h</td><td class="up">↑ improved</td></tr><tr><td>FYU7n</td><td>6.82h</td><td>7.52h</td><td class="up">↑ improved</td></tr><tr><td>CnB3p</td><td>6.90h</td><td>6.75h</td><td class="flat">→ flat</td></tr></table>
+            <p>For three of five subjects, sleep got measurably better in the second half of the experiment than the first. This is consistent with adaptation — the body's melatonin rhythm takes a few days to recalibrate. The first nights were unfamiliar and sometimes worse. The experiment may have needed to run 3–4 weeks to show the full effect.</p>
+            <div class="personal-note"><div class="personal-note-label">On the first few nights</div>Several participants noted restlessness and difficulty settling early on. This is expected: the melatonin rhythm takes time to shift. The initial discomfort isn't failure — it's adjustment.</div>
+          </div>
+        </div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-num">03 / The book problem</div><div class="exp-title">Reading: the double-edged wind-down</div></div><div class="exp-toggle">+</div></div>
+          <div class="exp-body">
+            <p>Reading was the most popular activity — and it introduced its own complications. The melatonin science predicts that reading a physical book is ideal: no blue light, low stimulation, gradual drift toward drowsiness. For some participants, that's exactly what happened. FYU7n dozed off mid-chapter. CnB3p powered through Things Fall Apart and consistently reported feeling refreshed.</p>
+            <p>But a good book has a way of replacing one kind of wakefulness with another. Several participants stayed up later than intended because they couldn't put the book down — trading doomscrolling for binge-reading. The stimulus is different, but "just one more" isn't structurally that different from "just one more scroll." The participants who fared best were those whose activity was naturally self-limiting: crocheting, journaling, stretching, skincare. These have a built-in end point. A book doesn't.</p>
+          </div>
+        </div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-num">04 / What we couldn't measure</div><div class="exp-title">The confounds sleep data can't account for</div></div><div class="exp-toggle">+</div></div>
+          <div class="exp-body">
+            <div class="two-col-disc">
+              <div class="mini-card"><div class="mini-label">Alcohol</div><div class="mini-title">Directly disrupts sleep architecture</div><div class="mini-body">RTgVX's worst waking night (5 interruptions) was logged as "booze, buddy, holiday." Alcohol fragments sleep in the second half of the night regardless of screen use.</div></div>
+              <div class="mini-card"><div class="mini-label">Anxiety</div><div class="mini-title">Independently suppresses melatonin</div><div class="mini-body">RTgVX noted "stressed" on multiple waking nights. High cortisol from unresolved stress delays sleep onset independently of screens.</div></div>
+              <div class="mini-card"><div class="mini-label">Caffeine</div><div class="mini-title">Not tracked — a real gap</div><div class="mini-body">With a 5–6 hour half-life, a 3pm coffee still has meaningful concentration at 9pm. Never asked about. A genuine limitation.</div></div>
+              <div class="mini-card"><div class="mini-label">Bedtimes</div><div class="mini-title">Stayed roughly similar</div><div class="mini-body">Bedtimes didn't shift dramatically from baseline. Some stayed up later (book problem). The experiment didn't reliably move bedtime earlier, which may partly explain why total sleep duration didn't jump as expected.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOCUS -->
+      <div class="cat-header"><span class="cat-badge cat-focus">Focus & memory</span><span class="cat-title">The slowest-moving metric — and the most misread</span></div>
+      <div class="card-stack">
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-num">05 / Memory</div><div class="exp-title">Why memory scores were flat — and why that might be the point</div></div><div class="exp-toggle">+</div></div>
+          <div class="exp-body">
+            <p>Memory was one of the most misread metrics. The group average dropped a negligible 2%, and most people assumed the experiment had little effect. But dig into what was being measured, and the picture changes.</p>
+            <p>Our brains don't record experience like a video camera. According to psychologist Ayanna Thomas on the Hidden Brain episode "Did That Really Happen?", memory is better understood as mental paleontology — we uncover fragments and reconstruct the rest. <span class="source-tag">Hidden Brain</span> The experiment asked people to actively recall their day each evening. For a brain that deliberately discards routine details, that's a real cognitive ask — made harder by fatigue at the end of the day.</p>
+            <div class="pullquote">"Memory doesn't work like a recording device. We take bits and pieces of experience and construct what feels to us like a memory." — Dr. Elizabeth Loftus, cognitive psychologist</div>
+            <p>But Avvqh's memory score jumped 50%. The difference was sustained, deliberate attention during recall — using the quiet hour to actually immerse in the memory, not just log it. There's also a cognitive offloading angle: heavy smartphone use reduces natural recall because the brain rationally decides not to encode what it knows an external system will hold — the "Google Effect." When you stop outsourcing your evening to a screen, you may start re-encoding it instead. <span class="source-tag">Gilbert et al., 2022</span></p>
+          </div>
+        </div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-num">06 / Focus</div><div class="exp-title">Boredom isn't the enemy — it might be the whole point</div></div><div class="exp-toggle">+</div></div>
+          <div class="exp-body">
+            <p>Focus improved slightly (+2.2%) — the smallest positive change, but consistent. Avvqh improved +19%, T5ppD improved +13%. The pattern suggests the effect is real but slow-building.</p>
+            <p>In Mihaly Csikszentmihalyi's Flow: The Psychology of Optimal Experience, he argues that the ability to sustain attention on a single activity without external stimulation is what separates people who reach flow states from those who can't. Screens fill the gap before boredom has a chance to arrive. When boredom can't arrive, the attentional muscle never has to work. <span class="source-tag">Csikszentmihalyi, Flow (1990)</span></p>
+            <div class="pullquote">"Attention is a limited resource. We must learn to direct it intentionally." — Mihaly Csikszentmihalyi</div>
+            <p>Two weeks probably isn't enough to meaningfully rebuild a muscle that's been atrophying for years. But the participants who leaned into an activity were practicing something quietly significant: directed attention. That's the prerequisite for focus, memory, and flow. The experiment planted the seed. The data just can't capture how long it takes to grow.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOOD -->
+      <div class="cat-header"><span class="cat-badge cat-mood">Mood</span><span class="cat-title">The clearest signal — and the most complicated to interpret</span></div>
+      <div class="card-stack">
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-num">07 / Irritability</div><div class="exp-title">The most consistent result — and three possible reasons why</div></div><div class="exp-toggle">+</div></div>
+          <div class="exp-body">
+            <p>Irritability was the most striking and consistent finding in the entire dataset. It improved across every subject with full data — <span class="highlight-stat">FYU7n −65%</span> <span class="highlight-stat">T5ppD −46%</span> <span class="highlight-stat">Avvqh −11%</span> <span class="highlight-stat">RTgVX −3%</span> — and led the group average at −34%. Unlike most metrics which moved in different directions for different people, this one pointed the same way for everyone. Three hypotheses, each with real evidence.</p>
+            <div class="research-block"><div class="research-label">Hypothesis 1 — The content they weren't consuming</div><div class="research-body">A 2025 study in JAMA Network Open, led by Northeastern University professor David Lazer, surveyed 42,597 U.S. adults and found heavy social media use — particularly active use of TikTok and Facebook — was significantly correlated with higher irritability scores, even after controlling for depression, anxiety, and political engagement. Psychology Today notes that even brief exposure to negative news worsens mood, and that repeated exposure compounds these effects. By cutting off the feed an hour before bed, participants were removing a nightly dose of outrage, comparison, and ambient bad news from the last input of their day.</div><div class="research-cite">Lazer et al., JAMA Network Open (2025) · Psychology Today, Jan 2026</div></div>
+            <div class="research-block"><div class="research-label">Hypothesis 2 — Dopamine depletion and the morning baseline</div><div class="research-body">Social media is built on a variable reward system — the same mechanism as a slot machine. Each scroll delivers an unpredictable micro-reward. The anticipation itself triggers dopamine release, often larger than the reward that follows. Sustained dopaminergic activation depletes available dopamine in the synaptic cleft. Heavy users describe this as the phone feeling "less rewarding but more necessary" — the signature of a tolerance-dependent loop. When someone ends their night scrolling into depletion, they wake up with a lower dopamine baseline. A depleted reward system is a shorter fuse.</div><div class="research-cite">Mindlab Neuroscience (2026) · The Neuro Times (2025) · Cascade Counseling</div></div>
+            <div class="research-block"><div class="research-label">Hypothesis 3 — Emotion regulation through the activity itself</div><div class="research-body">Several participants found an activity they genuinely looked forward to. Journaling, crocheting, stretching, and prayer all involve some degree of self-directed attention and emotional processing. In contrast to passive consumption, they require presence — helping participants process the day rather than absorb more input from it. The body arriving at sleep less activated, less reactive, and more settled.</div><div class="research-cite">Tull & Gratz (2008) · Hayes et al. (1996)</div></div>
+            <p>It's likely all three were operating simultaneously for different people on different nights. Remove the feed, lower the outrage. Let dopamine recover overnight. Fill the hour with something that requires your attention instead of stealing it. Irritability drops.</p>
+          </div>
+        </div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-num">08 / Happiness</div><div class="exp-title">Why happiness moved — and why the experiment deserves less credit than it seems</div></div><div class="exp-toggle">+</div></div>
+          <div class="exp-body">
+            <p>Happiness scores were the most volatile in the dataset — T5ppD rose 19%, FYU7n dropped 30%, RTgVX dropped 21%. The group average tells you almost nothing. What matters is why each person moved the way they did.</p>
+            <p>When you cross-reference the notes logged on high-happiness nights, a pattern emerges that has nothing to do with screens: people were with other people. The Harvard Study of Adult Development — 80+ years of longitudinal data — identified warm relationships as the single strongest predictor of happiness and longevity, above money, fame, or any lifestyle factor. <span class="source-tag">Harvard Study of Adult Development</span></p>
+            <div class="pullquote">"Those who kept warm relationships got to live longer and happier." — Robert Waldinger, Harvard Study of Adult Development</div>
+            <p>T5ppD was out with friends constantly — her happiness tracked her social calendar more than her compliance record. One participant who dropped out put it plainly: the phone isn't just entertainment, it's how she coordinates with 11–15 people a day. For her, removing it at night wasn't freeing. It was isolating.</p>
+            <div class="personal-note"><div class="personal-note-label">On time density</div>T5ppD's frustration about "not enough time" after getting home late is worth sitting with. Time is a density issue, not a quantity issue. Sixty minutes of intentional stillness is different from sixty minutes of anxious scrolling — even if the clock reads the same.</div>
+          </div>
+        </div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-num">09 / Deeper satisfaction</div><div class="exp-title">Beyond the hot fudge sundae — a quieter, more durable kind of happy</div></div><div class="exp-toggle">+</div></div>
+          <div class="exp-body">
+            <p>There's a reason happiness is so hard to measure in an experiment like this. The word collapses two completely different experiences. Ancient Greek philosophy distinguished between hedonic happiness — pleasure in the moment, the dopamine hit, the comfortable scroll — and eudaimonic happiness: meaning, connection, growth, and the quiet satisfaction of having been fully present for your own life. The first is louder and easier to notice. The second is the one that actually lasts.</p>
+            <p>Dr. Laurie Santos describes hedonic happiness as the kind Western self-care culture is built around — the optimize your morning, treat yourself, feel good now approach. <span class="source-tag">NYT Daily / Laurie Santos</span> Research consistently shows eudaimonic wellbeing is more durable, more protective of health, and less prone to the hedonic treadmill, where each pleasure requires a slightly bigger dose to produce the same effect.</p>
+            <p>The screen-free hour wasn't designed to make people happy in the hedonic sense. It was uncomfortable, unfamiliar, and sometimes frustrating. But what it created was space — space to notice things, to process the day, to be bored enough for something genuine to surface. FYU7n found journaling gave her nights a texture she hadn't had before. CnB3p powered through a novel that had been sitting on his shelf. Avvqh started noticing the sound of morning trees. These aren't dramatic happiness peaks. They're something quieter and more consistent — a current of satisfaction that doesn't spike and crash.</p>
+            <p>Micaela Rodriguez, a psychologist at the University of Michigan who studies the flip side of loneliness, found that participants who approached time alone with openness rather than dread reported significantly less negative emotion and more low-arousal positive affect — calm, contentment, peace. <span class="source-tag">Rodriguez et al., Journal of Personality, 2023</span> Buddhist contemplative traditions, Stoic philosophy, and Christian monasticism have pointed at the same thing for centuries: solitude isn't the absence of connection. It's a different kind — with yourself, with the present moment, with whatever is actually going on.</p>
+            <div class="personal-note"><div class="personal-note-label">Avvqh's observation</div>When I started doing phone-free mornings too, something shifted. I started hearing sounds I'd stopped noticing — the rustle of trees, the way morning has its own specific quality. When I was ready to start the day, I felt ready. Not rushed. Not behind before I'd even begun. It wasn't happiness like a peak. It was more like — ground.</div>
+          </div>
+        </div>
+        <div class="exp-card"><div class="exp-header" onclick="toggleCard(this)"><div><div class="exp-num">10 / Anxiety</div><div class="exp-title">Why numbing yourself works — and why it doesn't</div></div><div class="exp-toggle">+</div></div>
+          <div class="exp-body">
+            <p>Anxiety dropped 21% across the group — the second strongest finding, and the most emotionally resonant. RTgVX was dealing with real work stress during the experiment. In normal life, she'd come home depleted and turn to social media to decompress — not out of addiction, but genuine need. When the experiment took that away, she felt worse. She asked a good question: why do I actually have to feel this? Why can't I just scroll?</p>
+            <div class="analogy-box"><div class="analogy-label">The aspirin metaphor</div>If you get headaches every day and take aspirin every day, the pain goes away. You stop thinking about it. Years pass. Then you find out you've been severely dehydrated the whole time — and the dehydration caused other issues that could have been caught from the beginning. The aspirin worked. It just let you avoid the question underneath the symptom.</div>
+            <div class="research-block"><div class="research-label">The research on avoidance</div><div class="research-body">Avoidance reduces distress immediately — but frequent use produces a paradoxical effect: increasing anxiety and depression symptoms over the long run. When avoidance strategies are used chronically and inflexibly, they maintain fear across time rather than resolving it. This pattern — relief now, amplified vulnerability later — is called the experiential avoidance loop.</div><div class="research-cite">Hayes et al. (1996) · Karekla et al. (2004) · Tull & Gratz (2008)</div></div>
+            <p>RTgVX's anxiety scores actually improved on compliant nights, even during a stressful stretch. The discomfort of sitting with the feeling was real. So was the relief on the other side of it. The goal isn't to feel good all the time — it's to build the capacity to be with yourself when you don't.</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -263,72 +544,25 @@
 
 <script>
 const metrics = [
-  { name: "Refreshed",      change: -15.6, base: "3.50/6", exp: "2.96/6", dir: "bad",     desc: "A mixed result across the group. AMR improved +33%, but FJR dropped −25%, RHR dropped −33%, and TM dropped −28%. The group average was pulled down heavily — this one was highly individual." },
-  { name: "Sharp focus",    change:  +2.2, base: "3.25/6", exp: "3.32/6", dir: "good",    desc: "A slight positive drift across the group — the smallest but most consistent improvement. AMR improved +19%, TM improved +13%. FJR and RHR both saw minor declines." },
-  { name: "Happiness",      change:  -8.4, base: "4.25/6", exp: "3.89/6", dir: "bad",     desc: "TM was the standout at +19%, but FJR dropped −30% and RHR dropped −21%, which drove the group average down. Context matters: FJR was ending a job she loved." },
-  { name: "Anxiety",        change: -10.6, base: "2.75/6", exp: "2.46/6", dir: "good",    desc: "The most consistently positive indicator across the group. All four subjects saw anxiety drop or hold flat on compliance days. AMR −11%, TM −27%, FJR −15%, RHR +6% (disrupted nights)." },
-  { name: "Irritability",   change: -33.6, base: "2.75/6", exp: "1.83/6", dir: "good",    desc: "The biggest and most consistent win of the experiment. FJR dropped a remarkable −65%, TM dropped −46%, and even RHR showed a slight improvement at −3%. Daytime patience was notably higher on compliant nights." },
-  { name: "Memory",         change: -15.9, base: "4.50/6", exp: "3.78/6", dir: "bad",     desc: "AMR bucked the trend with a +50% jump, but TM dropped −32% and RHR dropped −31%, pulling the group average down. Memory appears highly sensitive to individual factors like stress and sleep consistency." },
-  { name: "Night wakings",  change:  +4.9, base: "1.00",   exp: "1.05",   dir: "neutral", desc: "Essentially flat at the group level. FJR improved −58% and TM was nearly stable (+4%). RHR's disrupted nights (+42%) offset the gains. The group average went from 1.00 to 1.05 — a negligible change." },
-  { name: "Sleep duration", change:  +3.8, base: "7.58h",  exp: "7.86h",  dir: "good",    desc: "A modest positive shift across the group. FJR showed the biggest gain, sleeping nearly 19% longer on compliance nights (6h to 7.2h). TM added +5%. AMR and RHR were essentially flat." },
+  { name: "Refreshed", change: -15.6, base: "3.50/6", exp: "2.96/6", dir: "bad", desc: "A mixed result. Avvqh improved +33%, but FYU7n dropped −25%, RTgVX dropped −33%, and T5ppD dropped −28%. Highly individual — the group average obscures very different experiences." },
+  { name: "Sharp focus", change: +2.2, base: "3.25/6", exp: "3.32/6", dir: "good", desc: "A slight positive drift — the smallest but most consistent improvement. Avvqh improved +19%, T5ppD improved +13%. FYU7n and RTgVX saw minor declines." },
+  { name: "Happiness", change: -8.4, base: "4.25/6", exp: "3.89/6", dir: "bad", desc: "T5ppD was the standout at +19%, but FYU7n dropped −30% and RTgVX dropped −21%. Context matters — life circumstances drove these more than the experiment itself." },
+  { name: "Anxiety", change: -10.6, base: "2.75/6", exp: "2.46/6", dir: "good", desc: "The most consistently positive indicator. All four subjects saw anxiety drop or hold flat on compliance days. Avvqh −11%, T5ppD −27%, FYU7n −15%, RTgVX +6% (disrupted nights)." },
+  { name: "Irritability", change: -33.6, base: "2.75/6", exp: "1.83/6", dir: "good", desc: "The biggest and most consistent win. FYU7n dropped −65%, T5ppD dropped −46%. Daytime patience was notably higher on compliant nights across every subject." },
+  { name: "Memory", change: -15.9, base: "4.50/6", exp: "3.78/6", dir: "bad", desc: "Avvqh bucked the trend with +50%, but T5ppD dropped −32% and RTgVX dropped −31%. Memory appears highly sensitive to stress and sleep consistency." },
+  { name: "Night wakings", change: +4.9, base: "1.00", exp: "1.05", dir: "neutral", desc: "Essentially flat. FYU7n improved −58%. RTgVX's disrupted nights (+42%) offset the gains. Group average: 1.00 → 1.05 — negligible change." },
+  { name: "Sleep duration", change: +3.8, base: "7.58h", exp: "7.86h", dir: "good", desc: "A modest positive shift. FYU7n showed the biggest gain (+19%). T5ppD added +5%. Notably, 3 of 5 subjects slept longer in the second half of the experiment than the first, suggesting an adaptation effect." },
 ];
 
 const subjects = [
-  { name: "AMR", role: "Cognitive winner", content: `
-    <div class="detail-scores">
-      <div class="detail-score">Memory<span class="good">+50%</span></div>
-      <div class="detail-score">Focus<span class="good">+19%</span></div>
-      <div class="detail-score">Refreshed<span class="good">+33%</span></div>
-      <div class="detail-score">Anxiety<span class="good">−11%</span></div>
-      <div class="detail-score">Sleep<span class="bad">−7%</span></div>
-    </div>
-    <div class="detail-desc">The clearest demonstration of the experiment's potential. Cognitive performance surged — memory jumped from a baseline of 3 to an average of 4.5 on compliant nights. Morning refreshed scores climbed from 3 to 4. Sleep duration dropped slightly (7.75h → 7.2h) but quality indicators improved across the board. A bad date, a rainy day, and one late night were the main disruptions.</div>
-  `},
-  { name: "TMR", role: "Emotional winner", content: `
-    <div class="detail-scores">
-      <div class="detail-score">Happiness<span class="good">+19%</span></div>
-      <div class="detail-score">Irritability<span class="good">−46%</span></div>
-      <div class="detail-score">Anxiety<span class="good">−27%</span></div>
-      <div class="detail-score">Refreshed<span class="bad">−28%</span></div>
-      <div class="detail-score">Sleep<span class="neutral">+5%</span></div>
-    </div>
-    <div class="detail-desc">The emotional standout. Happiness rose from 4 to 4.77, and irritability dropped from 3 to 1.62. Sleep got longer (+5%) but paradoxically felt less refreshing — a pattern that may relate to the erratic wake-up times and a very long nap day (14h logged). Anxiety dropped nearly 27%, the biggest anxiety improvement of any subject.</div>
-  `},
-  { name: "RHR", role: "Disrupted period", content: `
-    <div class="detail-scores">
-      <div class="detail-score">Happiness<span class="bad">−21%</span></div>
-      <div class="detail-score">Refreshed<span class="bad">−33%</span></div>
-      <div class="detail-score">Memory<span class="bad">−31%</span></div>
-      <div class="detail-score">Wakings<span class="bad">+42%</span></div>
-      <div class="detail-score">Sleep<span class="neutral">+2%</span></div>
-    </div>
-    <div class="detail-desc">RHR had a genuinely tough stretch during the experiment. A trip to SF, a presentation crunch, and at least two stress-driven nights significantly shaped the results. Their declines appear to be driven by external factors rather than the experiment itself — the two non-compliance nights (both SF-related) were the clearest outliers. This is a case where more context matters.</div>
-  `},
-  { name: "FJR", role: "Sleep winner", content: `
-    <div class="detail-scores">
-      <div class="detail-score">Irritability<span class="good">−65%</span></div>
-      <div class="detail-score">Sleep<span class="good">+19%</span></div>
-      <div class="detail-score">Wakings<span class="good">−58%</span></div>
-      <div class="detail-score">Anxiety<span class="good">−15%</span></div>
-      <div class="detail-score">Happiness<span class="bad">−30%</span></div>
-    </div>
-    <div class="detail-desc">FJR's results are striking — irritability dropped 65% and night wakings dropped 58%, the biggest improvements of anyone in the group on those metrics. Sleep duration jumped nearly 19% on compliant nights. Happiness dropped 30%, but given that she was navigating the end of a job she loved ("last day of bees knees"), that likely reflects life circumstances more than the experiment. She also noted journaling was a highlight of the experiment.</div>
-  `},
-  { name: "Chisom", role: "Sleep + wakings only*", isChisom: true, content: `
-    <div class="detail-scores">
-      <div class="detail-score">Sleep<span class="good">+5%</span></div>
-      <div class="detail-score">Wakings<span class="good">−60%</span></div>
-      <div class="detail-score">Refreshed<span class="good">YES (all nights)</span></div>
-      <div class="detail-score">Irritability<span class="good">NO (all nights)</span></div>
-    </div>
-    <div class="detail-desc">Chisom's quantitative indicators were recorded as Yes/No rather than 1–6, so full group comparisons aren't possible. What we can say: on every compliant night, he reported feeling refreshed and not irritable. Sleep duration increased from a 6.5h baseline to 6.83h, and night wakings dropped dramatically from 1 to 0.4. His go-to activity was reading — <em>Things Fall Apart</em> — alongside NBA on a few nights (a potential grey area for the device-free rule).</div>
-    <div class="chisom-disclaimer"><strong>* Data note:</strong> Chisom's mood indicators (Refreshed, Happiness, Irritability, etc.) were recorded as Yes/No binary responses rather than on the 1–6 scale used by other participants. The scores shown here treat YES = 5 and NO = 1 as a rough proxy for spotlight purposes only, and are <strong>not included in group averages</strong>. His sleep duration and waking data are recorded numerically and are fully comparable.</div>
-  `},
+  { name: "Avvqh", role: "Cognitive winner", content: `<div class="detail-scores"><div class="detail-score">Memory<span class="good">+50%</span></div><div class="detail-score">Focus<span class="good">+19%</span></div><div class="detail-score">Refreshed<span class="good">+33%</span></div><div class="detail-score">Anxiety<span class="good">−11%</span></div><div class="detail-score">Sleep<span class="bad">−7%</span></div></div><div class="detail-desc">The clearest demonstration of the experiment's potential. Cognitive performance surged — memory jumped from baseline 3 to an average of 4.5 on compliant nights. Morning refreshed scores climbed from 3 to 4. Sleep dropped slightly but quality indicators improved across the board.</div>` },
+  { name: "T5ppD", role: "Emotional winner", content: `<div class="detail-scores"><div class="detail-score">Happiness<span class="good">+19%</span></div><div class="detail-score">Irritability<span class="good">−46%</span></div><div class="detail-score">Anxiety<span class="good">−27%</span></div><div class="detail-score">Refreshed<span class="bad">−28%</span></div><div class="detail-score">Sleep<span class="neutral">+5%</span></div></div><div class="detail-desc">The emotional standout. Happiness rose from 4 to 4.77, and irritability dropped from 3 to 1.62. Sleep got longer but paradoxically felt less refreshing. Anxiety dropped nearly 27% — the biggest anxiety improvement of any subject. They mentioned the daily tracking was adding to their stress — but the data says otherwise. 😄</div>` },
+  { name: "RTgVX", role: "Disrupted period", content: `<div class="detail-scores"><div class="detail-score">Happiness<span class="bad">−21%</span></div><div class="detail-score">Refreshed<span class="bad">−33%</span></div><div class="detail-score">Memory<span class="bad">−31%</span></div><div class="detail-score">Wakings<span class="bad">+42%</span></div><div class="detail-score">Sleep<span class="neutral">+2%</span></div></div><div class="detail-desc">RTgVX had a genuinely tough stretch — a trip to SF, a presentation crunch, and stress-driven nights shaped the results. Declines appear driven by external factors more than the experiment. This is a case where context matters more than the numbers.</div>` },
+  { name: "FYU7n", role: "Sleep winner", content: `<div class="detail-scores"><div class="detail-score">Irritability<span class="good">−65%</span></div><div class="detail-score">Sleep<span class="good">+19%</span></div><div class="detail-score">Wakings<span class="good">−58%</span></div><div class="detail-score">Anxiety<span class="good">−15%</span></div><div class="detail-score">Happiness<span class="bad">−30%</span></div></div><div class="detail-desc">Irritability dropped 65% and night wakings dropped 58% — the biggest improvements of anyone. Sleep jumped nearly 19% on compliant nights. She even dozed off during her boring hour on Day 3. Happiness dropped 30%, but she was navigating the end of a dance season she cared deeply about. Journaling was the highlight of the whole experiment for her.</div>` },
+  { name: "CnB3p", role: "Sleep + wakings only*", isChisom: true, content: `<div class="detail-scores"><div class="detail-score">Sleep<span class="good">+5%</span></div><div class="detail-score">Wakings<span class="good">−60%</span></div><div class="detail-score">Refreshed<span class="good">YES (all nights)</span></div><div class="detail-score">Irritability<span class="good">NO (all nights)</span></div></div><div class="detail-desc">On every compliant night, CnB3p reported feeling refreshed and not irritable. Sleep duration increased from 6.5h to 6.83h, and night wakings dropped dramatically from 1 to 0.4. Powered through Things Fall Apart on most reading nights.</div><div class="chisom-disclaimer"><strong>* Data note:</strong> This subject's mood indicators were recorded as Yes/No binary responses rather than on the 1–6 scale used by other participants. Scores shown treat YES = 5 and NO = 1 as a rough proxy for spotlight purposes only, and are <strong>not included in group averages</strong>. Sleep duration and waking data are fully comparable.</div>` },
 ];
 
-function colorClass(dir) {
-  return dir === 'good' ? 'good' : dir === 'bad' ? 'bad' : 'neutral';
-}
+function colorClass(dir) { return dir === 'good' ? 'good' : dir === 'bad' ? 'bad' : 'neutral'; }
 
 function renderChart() {
   const container = document.getElementById('chartRows');
@@ -341,36 +575,18 @@ function renderChart() {
     const valStr = (m.change > 0 ? '+' : '') + m.change.toFixed(1) + '%';
     const row = document.createElement('div');
     row.className = 'bar-row';
-    row.dataset.idx = i;
     row.onclick = () => selectMetric(i);
-    row.innerHTML = `
-      <div class="bar-name">${m.name}</div>
-      <div class="bar-track">
-        <div class="bar-center"></div>
-        <div class="bar-fill ${isLeft ? 'left' : 'right'}" style="width:0%;background:${fillColor};" data-pct="${pct}"></div>
-      </div>
-      <div class="bar-val ${col}">${valStr}</div>
-    `;
+    row.innerHTML = `<div class="bar-name">${m.name}</div><div class="bar-track"><div class="bar-center"></div><div class="bar-fill ${isLeft ? 'left' : 'right'}" style="width:0%;background:${fillColor};" data-pct="${pct}"></div></div><div class="bar-val ${col}">${valStr}</div>`;
     container.appendChild(row);
   });
-  setTimeout(() => {
-    document.querySelectorAll('.bar-fill').forEach(el => { el.style.width = el.dataset.pct + '%'; });
-  }, 100);
+  setTimeout(() => { document.querySelectorAll('.bar-fill').forEach(el => { el.style.width = el.dataset.pct + '%'; }); }, 100);
 }
 
 function selectMetric(i) {
   const m = metrics[i];
   const col = colorClass(m.dir);
   const valStr = (m.change > 0 ? '+' : '') + m.change.toFixed(1) + '%';
-  document.getElementById('detailPanel').innerHTML = `
-    <div class="detail-metric">${m.name} — group average</div>
-    <div class="detail-change ${col}">${valStr}</div>
-    <div class="detail-scores">
-      <div class="detail-score">Baseline avg<span>${m.base}</span></div>
-      <div class="detail-score">Experiment avg<span>${m.exp}</span></div>
-    </div>
-    <div class="detail-desc">${m.desc}</div>
-  `;
+  document.getElementById('detailPanel').innerHTML = `<div class="detail-metric">${m.name} — group average</div><div class="detail-change ${col}">${valStr}</div><div class="detail-scores"><div class="detail-score">Baseline avg<span>${m.base}</span></div><div class="detail-score">Experiment avg<span>${m.exp}</span></div></div><div class="detail-desc">${m.desc}</div>`;
   document.querySelectorAll('.bar-row').forEach((r, idx) => { r.style.opacity = idx === i ? '1' : '0.4'; r.classList.toggle('selected', idx === i); });
   document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('active'));
 }
@@ -384,12 +600,26 @@ function selectSubject(i) {
   document.querySelectorAll('.subject-card').forEach((el, idx) => el.classList.toggle('active', idx === i));
   document.querySelectorAll('.bar-row').forEach(r => { r.style.opacity = '1'; r.classList.remove('selected'); });
   const s = subjects[i];
-  document.getElementById('detailPanel').innerHTML = `
-    <div class="detail-metric">Individual spotlight</div>
-    <div class="detail-change" style="font-size:1.5rem;">${s.name} <span style="font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--muted);font-weight:300;">${s.role}</span></div>
-    ${s.content}
-  `;
+  document.getElementById('detailPanel').innerHTML = `<div class="detail-metric">Individual spotlight</div><div class="detail-change" style="font-size:1.5rem;">${s.name} <span style="font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--muted);font-weight:300;">${s.role}</span></div>${s.content}`;
   document.getElementById('detailPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'results') {
+    setTimeout(() => { document.querySelectorAll('.bar-fill').forEach(el => { el.style.width = '0%'; }); setTimeout(() => { document.querySelectorAll('.bar-fill').forEach(el => { el.style.width = el.dataset.pct + '%'; }); }, 50); }, 0);
+  }
+}
+
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.exp-toggle');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  icon.textContent = isOpen ? '+' : '×';
 }
 
 renderChart();
